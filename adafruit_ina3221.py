@@ -455,7 +455,7 @@ class INA3221:
     @shunt_voltage_sum_limit.setter
     def shunt_voltage_sum_limit(self, limit: float | int) -> None:
         LSB = SHUNT_V_LSB
-        self._register_value_setter(addr=POWERVALID_UPPERLIMIT, value=limit, lsb=LSB, shift=1)
+        self._register_value_setter(addr=SHUNTVOLTAGE_SUM_LIMIT, value=limit, lsb=LSB, shift=1)
 
     def _register_value_getter(
         self, addr: int, bits: int = 16, lsb: float = 1.0, shift: int = 0
