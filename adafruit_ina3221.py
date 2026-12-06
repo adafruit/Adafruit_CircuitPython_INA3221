@@ -81,9 +81,7 @@ def _mask(offset, len, read=True):
 def _to_signed(val: int, shift: int, bits: int):
     """convert value to signed int and shift result"""
     if val & (1 << (bits - 1)):
-        val -= 1 << (bits - 1)  # remove sign
-        val = (1 << bits - 1) - 1 - val  # bitwise not
-        return -(val >> shift)
+        val -= 1 << bits
     return val >> shift
 
 
